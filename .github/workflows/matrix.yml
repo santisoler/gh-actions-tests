@@ -21,6 +21,7 @@ jobs:
     env:
       ENVVAR: global-value
       CUSTOM: ${{ github.job }}
+      ELEMENT: ${{ github.matrix }}
 
     steps:
 
@@ -29,3 +30,6 @@ jobs:
 
       - name: Print CUSTOM variable
         run: echo $CUSTOM
+
+      - name: Print ELEMENT variable
+        run: echo $ELEMENT
