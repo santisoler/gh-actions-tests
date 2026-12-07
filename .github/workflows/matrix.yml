@@ -20,15 +20,13 @@ jobs:
           - tests/blah1
     env:
       ENVVAR: global-value
-      CUSTOM: ${{ job.check_run_id }}
 
     steps:
 
       - name: Print ENVVAR variable
         run: echo $ENVVAR
 
-      - name: Print CUSTOM variable
-        run: echo $CUSTOM
-
       - name: Print check_run_id variable
-        run: echo ${{ job.check_run_id }}
+        run: echo $JOB_ID
+        env:
+          JOB_ID: "${{ job.check_run_id}}"
