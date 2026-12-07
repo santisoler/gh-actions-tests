@@ -20,7 +20,7 @@ jobs:
           - tests/blah1
     env:
       ENVVAR: global-value
-      CUSTOM: ${{ github.job }}
+      CUSTOM: ${{ job.check_run_id }}
 
     steps:
 
