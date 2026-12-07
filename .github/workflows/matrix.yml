@@ -1,0 +1,32 @@
+name: Run tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["**"]
+
+permissions: {}
+
+jobs:
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        test_target:
+          - tests/blah0
+          - tests/blah1
+    env:
+      ENVVAR: global-value
+
+    steps:
+
+      - name: Print ENVVAR variable
+        run: echo $ENVVAR
+
+      - name: Print check_run_id variable
+        run: echo $JOB_ID
+        env:
+          JOB_ID: "${{ job.check_run_id}}"
