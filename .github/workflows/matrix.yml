@@ -1,0 +1,25 @@
+name: Run tests
+
+permissions: {}
+
+jobs:
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        test_target:
+          - tests/blah0
+          - tests/blah1
+    env:
+      ENVVAR: global-value
+      CUSTOM: ${{ github.job }}
+
+    steps:
+
+      - name: Print ENVVAR variable
+        run: echo $ENVVAR
+
+      - name: Print CUSTOM variable
+        run: echo $CUSTOM
