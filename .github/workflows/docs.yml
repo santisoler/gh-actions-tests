@@ -7,7 +7,7 @@ permissions: {}
 
 jobs:
   docs:
-    name: docs
+    name: Build docs
     runs-on: ubuntu-latest
     steps:
       - name: Build docs
