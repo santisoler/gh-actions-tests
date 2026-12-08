@@ -1,0 +1,14 @@
+name: Build docs
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  docs:
+    name: Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build docs
+        run: echo "Building docs"

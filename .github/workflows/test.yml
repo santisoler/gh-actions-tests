@@ -1,0 +1,14 @@
+name: Run tests
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  tests:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run tests
+        run: echo "Runnint tests"

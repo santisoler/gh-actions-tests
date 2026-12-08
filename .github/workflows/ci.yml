@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+
+  style:
+    name: Style
+    uses: $/.github/workflows/style.yml
+    # secrets:
+    #   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  tests:
+    name: Tests
+    needs: style
+    uses: $/.github/workflows/tests.yml
+
+  docs:
+    name: Docs
+    needs: tests
+    uses: $/.github/workflows/docs.yml
