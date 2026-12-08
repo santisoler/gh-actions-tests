@@ -1,0 +1,14 @@
+name: Check style
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  style:
+    name: style
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check code style
+        run: echo "Checking style"

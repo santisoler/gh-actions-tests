@@ -1,0 +1,22 @@
+name: Continuos Integration
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+
+  style:
+    uses: $/.github/workflows/style.yml
+
+  tests:
+    needs: style
+    uses: $/.github/workflows/tests.yml
+
+  docs:
+    needs: tests
+    uses: $/.github/workflows/docs.yml
