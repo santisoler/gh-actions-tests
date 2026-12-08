@@ -13,8 +13,8 @@ jobs:
   style:
     name: Style
     uses: $/.github/workflows/style.yml
-    secrets:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    # secrets:
+    #   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   tests:
     name: Tests
